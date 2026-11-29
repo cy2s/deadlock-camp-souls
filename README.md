@@ -6,6 +6,19 @@ Deadlock 小地图 Mod。按住 `Tab`，查看 Midtown 野怪、老虎机和混�
 
 两个预览安装包均已通过离线校验，游戏内显示和悬停仍待实测。 [GitHub Releases](https://github.com/cy2s/deadlock-camp-souls/releases)
 
+## 坐标悬停预览
+
+在 Midtown 按住 `Tab`，把鼠标移到小地图上的营地点位。提示只显示营地名和 Souls 数字，移开鼠标或松开 `Tab` 就隐藏。数字仍按满营阵容计算，悬停区域不会判断营地是否已刷新。兵线和木箱读数保留。
+
+此预览从本机安装的编译版小地图构建，适用于已核对的客户端 build 6883。需要 Python 3.12，构建过程只读游戏文件。
+
+```powershell
+python -m pip install -r requirements-hover.txt
+python build_hover.py --game-vpk "E:\SteamLibrary\steamapps\common\Deadlock\game\citadel\pak01_dir.vpk"
+```
+
+按实际 Steam 库位置替换示例路径。将 `dist/coordinate-hover/midtown-camp-souls-coordinate-hover-preview.zip` 导入 Deadlock Mod Manager。下方 Release 链接仍指向旧版安装包。构建和脚本状态已校验，最终包的游戏内悬停仍待实测。
+
 ## 下载与安装
 
 | 版本 | 按住 Tab 时 | 下载 |

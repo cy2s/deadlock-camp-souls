@@ -6,6 +6,19 @@ A Deadlock minimap mod for Midtown. Hold `Tab` to see estimated full-camp Souls 
 
 Both preview packages have passed offline checks. In-game rendering and hover behavior still need live testing. [GitHub Releases](https://github.com/cy2s/deadlock-camp-souls/releases)
 
+## Coordinate hover preview
+
+Hold `Tab` on Midtown and move the pointer over a camp position. The tooltip shows only the camp name and Souls value, then hides when the pointer leaves or you release `Tab`. Values are for a full camp. The hover targets do not track whether the camp has spawned. The wave and crate readouts remain available.
+
+This preview builds from the locally installed, compiled minimap and was checked against client build 6883. It requires Python 3.12 and only reads game files.
+
+```powershell
+python -m pip install -r requirements-hover.txt
+python build_hover.py --game-vpk "E:\SteamLibrary\steamapps\common\Deadlock\game\citadel\pak01_dir.vpk"
+```
+
+Substitute the path to your Steam installation. Import `dist/coordinate-hover/midtown-camp-souls-coordinate-hover-preview.zip` into Deadlock Mod Manager. The release links below point to the older packages. The build and script behavior were checked offline; the final package still needs an in-game hover test.
+
 ## Download and install
 
 | Variant | While holding Tab | Download |

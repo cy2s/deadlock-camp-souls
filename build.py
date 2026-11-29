@@ -93,7 +93,13 @@ def patch_minimap(stock_layout: str, camps: list[dict], *, hover_only: bool = Fa
         ET.SubElement(site, "Label", {
             "class": f"CampSoulLabel {color_class}", "style": position(lx, ly),
         })
-    readouts = ET.SubElement(minimap, "Panel", {
+    minimap.append(make_readouts())
+    ET.indent(root, space="\t")
+    return ET.tostring(root, encoding="unicode") + "\n"
+
+
+def make_readouts() -> ET.Element:
+    readouts = ET.Element("Panel", {
         "id": "MapSoulReadouts", "hittest": "false", "hittestchildren": "false",
     })
     wave = ET.SubElement(readouts, "Panel", {"class": "MapSoulReadout"})
@@ -103,8 +109,7 @@ def patch_minimap(stock_layout: str, camps: list[dict], *, hover_only: bool = Fa
     crate = ET.SubElement(readouts, "Panel", {"id": "CrateSoulReadout", "class": "MapSoulReadout"})
     ET.SubElement(crate, "Image", {"class": "MapSoulIcon", "src": f"s2r://{READOUT_ICON_DIR}/crate.vsvg"})
     ET.SubElement(crate, "Label", {"id": "CrateSoulValue", "class": "MapSoulReadoutValue"})
-    ET.indent(root, space="\t")
-    return ET.tostring(root, encoding="unicode") + "\n"
+    return readouts
 
 
 def compile_panorama(text: str, *, version: int = 3, raw: bool = False) -> bytes:
