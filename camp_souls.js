@@ -4,7 +4,8 @@
     const camps = /* CAMP_DATA */ [];
     const hoverOnly = /* HOVER_ONLY */ false;
     const neutralClasses = ["neutral_weak", "neutral_medium", "neutral_large", "neutral_vault"];
-    const baseRewards = [43, 71, 189, 310];
+    const baseRewards = [43, 85, 189, 310];
+    const rewardGrowthBasisPointsPerMinute = 150;
     const troopersPerWave = 4;
     const trooperBaseReward = 100;
     const trooperRewardPerMinute = 2;
@@ -25,9 +26,9 @@
     }
 
     function campValue(counts, minute) {
-        const scale = 1 + 0.0108 * minute;
+        const scaleBasisPoints = 10000 + rewardGrowthBasisPointsPerMinute * minute;
         return counts.reduce((total, count, tier) => {
-            const scaled = baseRewards[tier] * scale;
+            const scaled = baseRewards[tier] * scaleBasisPoints / 10000;
             const reward = tier === 3 ? Math.round(scaled) : Math.floor(scaled);
             return total + count * reward;
         }, 0);
