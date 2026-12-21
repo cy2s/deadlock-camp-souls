@@ -46,7 +46,7 @@
   {"id": "plaza_corner_camp", "name": "Plaza corner", "x": 0.322917, "y": 0.312872, "counts": [0, 0, 3, 0]},
   {"id": "plaza_rink_03_camp", "name": "Plaza, north end", "x": 0.46131, "y": 0.318452, "counts": [1, 1, 1, 0]},
   {"id": "plaza_rink_01_camp", "name": "Plaza rink, west", "x": 0.361607, "y": 0.380952, "counts": [0, 2, 1, 0]},
-  {"id": "theater_lobby_camp", "name": "Theater lobby", "x": 0.677083, "y": 0.327753, "counts": [0, 0, 3, 0]},
+  {"id": "theater_lobby_camp", "name": "Theater lobby", "marker": "neutral_medium", "x": 0.677083, "y": 0.327753, "counts": [0, 0, 3, 0]},
   {"id": "theater_upstairs_01_camp", "name": "Theater upstairs, west", "x": 0.654762, "y": 0.327381, "counts": [0, 3, 0, 0]},
   {"id": "plaza_pit_vault1", "name": "Plaza pit, north vault", "x": 0.39881, "y": 0.358631, "counts": [0, 0, 0, 1]},
   {"id": "plaza_pit_vault2", "name": "Plaza pit, south vault", "x": 0.39881, "y": 0.403274, "counts": [0, 0, 0, 1]}
